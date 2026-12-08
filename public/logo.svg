@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="zuzoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0b48c" />
+      <stop offset="0.55" stop-color="#d97a52" />
+      <stop offset="1" stop-color="#b4522f" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#1f1e1d" />
+  <path
+    d="M19 19.5h26.2a2 2 0 0 1 1.6 3.2L30.2 42.4H45a2 2 0 0 1 2 2V44a2 2 0 0 1-2 2H18.6a2 2 0 0 1-1.6-3.2l16.6-19.7H19a2 2 0 0 1-2-2V21a2 2 0 0 1 2-1.5Z"
+    fill="url(#zuzoGrad)"
+  />
+  <circle cx="47" cy="19" r="3.4" fill="#f4d9b0" />
+</svg>
