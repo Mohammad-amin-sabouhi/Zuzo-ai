@@ -20,6 +20,45 @@ export default function App() {
   const [drawer, setDrawer] = useState(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>('root');
 
+  /* Android hardware back: close the drawer, step back inside the app, and
+   * only leave the app from the chat home screen. */
+  useEffect(() => {
+    let dispose: (() => void) | undefined;
+    (async () => {
+      try {
+        const { App: CapacitorApp } = await import('@capacitor/app');
+        const handle = await CapacitorApp.addListener('backButton', () => {
+          if (drawer) {
+            setDrawer(false);
+            return;
+          }
+          if (screen === 'settings' && settingsTab !== 'root') {
+            setSettingsTab('root');
+            return;
+          }
+          if (screen === 'project') {
+            setScreen('projects');
+            setProjectId(null);
+            return;
+          }
+          if (screen !== 'chat') {
+            setScreen('chat');
+            return;
+          }
+          if (chatId) {
+            setChatId(null);
+            return;
+          }
+          void CapacitorApp.exitApp();
+        });
+        dispose = () => void handle.remove();
+      } catch {
+        /* browser: default behaviour is fine */
+      }
+    })();
+    return () => dispose?.();
+  }, [drawer, screen, settingsTab, chatId]);
+
   /* Drop a stale chat id if that chat was deleted. */
   useEffect(() => {
     if (chatId && ready && !chats.some((c) => c.id === chatId)) setChatId(null);
